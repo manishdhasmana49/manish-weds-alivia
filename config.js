@@ -18,12 +18,10 @@ window.WEDDING = {
     // Landing-page background photo. Leave src as "" to show the illustrated hills.
     // Best: a wide, landscape photo with calm space on the left, e.g. "images/photos/hero.jpg".
     photo: { src: "images/photos/hero.jpg", mobile: "images/photos/hero-mobile.jpg", alt: "Manish and Alivia by the Hooghly with Howrah Bridge behind them" },
-    eyebrow: "Where the hills meet Bengal",
-    countdownTo: "2027-01-23T19:00:00+05:30",
+    countdownTo: "2027-01-23T18:30:00+05:30",
     hashtag: "TODO", // e.g. "#ManishWedsAlivia"
     greetingHindi: "शुभ विवाह",
     greetingBengali: "শুভ বিবাহ",
-    invitation: "Two families, from the Garhwal hills and from Bengal, invite you to celebrate with us.",
   },
 
   // Google Apps Script backend. See SETUP.md.
@@ -36,14 +34,12 @@ window.WEDDING = {
   // Section headings: the title is upright and the second line is italic.
   headings: {
     story: { label: "Our Story", title: "It began at", italic: "IIT Bombay." },
-    events: { label: "The Celebrations", title: "Two days", italic: "to celebrate.", intro: "All times are in IST." },
+    // Leave label as "" to show no small line above the heading.
+    events: { label: "Events", title: "Celebrate", italic: "with us.", intro: "We cordially invite you to join us for the joyous occasion." },
     gallery: { label: "Little Moments", title: "A few of", italic: "our favourites." },
-    venues: { label: "The Places", title: "Where we'll", italic: "gather." },
-    travel: { label: "Travel & Stay", title: "Two cities,", italic: "one celebration." },
-    rsvp: { label: "Kindly RSVP", title: "Say you'll", italic: "be there." },
-    contacts: { label: "Contacts", title: "We're here", italic: "to help." },
+    rsvp: { label: "", title: "Say you'll", italic: "be there." },
+    contacts: { label: "Contacts", title: "In case you", italic: "need help." },
     places: { label: "While You're Here", title: "Stay a little,", italic: "explore a little." },
-    weather: { label: "Weather", title: "Check the", italic: "skies.", intro: "Forecasts come directly from the India Meteorological Department (IMD), which publishes seven days ahead." },
     faq: { label: "Good to Know", title: "Before", italic: "you pack." },
   },
 
@@ -55,22 +51,23 @@ window.WEDDING = {
       "From that campus, our story has wandered through concerts, hill roads and long rides. Now it brings our two homes together, the Garhwal hills and Bengal.",
     ],
     photos: [
-      { src: "images/photos/iit-bombay.jpg", alt: "Manish and Alivia with an IIT Bombay stole", caption: "IIT Bombay, where it all began" },
+      { src: "images/photos/first-meet-2.jpg", alt: "Manish on a tree-lined campus road at IIT Bombay, taking a photo", caption: "IIT Bombay, where it all began" },
       { src: "images/photos/first-meet.jpg", alt: "Alivia standing beneath a large tree on a campus road", caption: "Where we first met" },
     ],
   },
 
   // The photo gallery is hidden until you add at least one photo (same format as above).
+  // Replace each "Caption coming soon" with your own caption. Use "" to show no caption.
   gallery: [
-    { src: "images/photos/before-proposal.jpg", alt: "Manish and Alivia smiling together outdoors" },
-    { src: "images/photos/after-proposal.jpg", alt: "Alivia showing her ring beside Manish on a boat at night" },
-    { src: "images/photos/dehradun.jpg", alt: "Manish and Alivia with green hills behind them" },
-    { src: "images/photos/concert.jpg", alt: "Manish and Alivia at an outdoor concert ground" },
-    { src: "images/photos/bike.jpg", alt: "Alivia beside a motorcycle near a lake" },
-    { src: "images/photos/himalayan.jpg", alt: "Manish and Alivia walking a hill path in red" },
-    { src: "images/photos/together.jpg", alt: "Manish lifting Alivia in a blue sari among trees" },
-    { src: "images/photos/lake.jpg", alt: "Manish and Alivia beside a lake under cloudy skies" },
-    { src: "images/photos/colours.jpg", alt: "Manish and Alivia in sunglasses among colourful painted panels" },
+    { src: "images/photos/before-proposal.jpg", alt: "Manish and Alivia smiling together outdoors", caption: "Caption coming soon" },
+    { src: "images/photos/after-proposal.jpg", alt: "Alivia showing her ring beside Manish on a boat at night", caption: "Caption coming soon" },
+    { src: "images/photos/dehradun.jpg", alt: "Manish and Alivia with green hills behind them", caption: "Caption coming soon" },
+    { src: "images/photos/concert.jpg", alt: "Manish and Alivia at an outdoor concert ground", caption: "Caption coming soon" },
+    { src: "images/photos/bike.jpg", alt: "Alivia beside a motorcycle near a lake", caption: "Caption coming soon" },
+    { src: "images/photos/himalayan.jpg", alt: "Manish and Alivia walking a hill path in red", caption: "Caption coming soon" },
+    { src: "images/photos/together.jpg", alt: "Manish lifting Alivia in a blue sari among trees", caption: "Caption coming soon" },
+    { src: "images/photos/lake.jpg", alt: "Manish and Alivia beside a lake under cloudy skies", caption: "Caption coming soon" },
+    { src: "images/photos/colours.jpg", alt: "Manish and Alivia in sunglasses among colourful painted panels", caption: "Caption coming soon" },
   ],
 
   venues: {
@@ -90,30 +87,36 @@ window.WEDDING = {
     },
   },
 
-  /* venue: a key from venues above, plain text, "TODO", or "" for none.
+  /* The agenda groups events by venue, then by day. Events at the same venue share one map.
+     venue: a key from venues above, plain text, "TODO", or "" for none.
      venueHint: the city shown while venue is still "TODO".
-     rsvp: false keeps travel milestones out of the RSVP and photo lists.
-     music: true adds the dhol-damau and shehnai illustration.
+     place: the hall or lawn inside the venue (optional).
+     note: one or two lines about the event (optional).
+     dressCode: "" shows no dress code line; "TODO" shows "Dress code to be shared".
+     onwards: true adds "onwards" under the time.
+     rsvp: false keeps an item (like lunch) out of the RSVP and photo lists.
      show: false hides an event everywhere. Delete it to bring the event back. */
   events: [
     { id: "arrivals", show: false, date: "2027-01-18", title: "Guests start arriving", time: "", venue: "TODO", venueHint: "Dehradun", dressCode: "", sides: ["groom"], rsvp: false },
     { id: "sundarkand", show: false, date: "2027-01-19", title: "Sundar Kand Pooja", time: "TODO", durationHours: 3, venue: "TODO", venueHint: "Dehradun", dressCode: "TODO", sides: ["groom"] },
     { id: "depart", show: false, date: "2027-01-20", title: "Depart Dehradun → Kolkata", time: "TODO", durationHours: 1, venue: "TODO", venueHint: "Dehradun station/airport", dressCode: "", sides: ["groom"], rsvp: false },
     { id: "arrive", show: false, date: "2027-01-22", title: "Arrive Kolkata (morning)", time: "", venue: "", dressCode: "", sides: ["groom"], rsvp: false },
-    { id: "sursandhya", show: false, date: "2027-01-22", title: "Sur Sandhya – musical night", time: "TODO", durationHours: 3, venue: "utalika", dressCode: "TODO", sides: ["groom", "bride"], music: true },
-    { id: "haldi", show: false, date: "2027-01-23", title: "Haldi", time: "TODO", durationHours: 2, venue: "utalika", dressCode: "TODO", sides: ["groom", "bride"] },
-    { id: "baraat", show: false, date: "2027-01-23", title: "Baraat departs", time: "15:00", durationHours: 2, venue: "TODO", dressCode: "TODO", sides: ["groom"], music: true },
-    { id: "wedding", date: "2027-01-23", title: "Wedding rituals", time: "19:00", durationHours: 4, venue: "utalika", dressCode: "TODO", sides: ["groom", "bride"] },
+    { id: "sursandhya", date: "2027-01-22", title: "Sur Sandhya", time: "17:00", onwards: true, durationHours: 5, venue: "utalika", place: "Royal Pavilion Hall",
+      note: "Music, dance and a chance to get to know the couple.",
+      dressCode: "Indo-western party attire",
+      swatches: ["#0F6B4F", "#1F3F8A", "#9B1B30", "#5B2A86"], sides: ["groom", "bride"] },
+    { id: "haldi", date: "2027-01-23", title: "Gaye Holud (Haldi)", time: "08:30", onwards: true, durationHours: 3, venue: "utalika", place: "Royal Pavilion Hall",
+      dressCode: "Anything yellow, orange or pink", swatches: ["#F2C230", "#E8833A", "#E58FA6"], sides: ["groom", "bride"] },
+    { id: "lunch", date: "2027-01-23", title: "Lunch", time: "12:00", onwards: true, durationHours: 2, venue: "utalika", dressCode: "", sides: ["groom", "bride"], rsvp: false },
+    { id: "baraat", date: "2027-01-23", title: "Baraat arrives", time: "16:30", onwards: true, durationHours: 2, venue: "utalika", dressCode: "", sides: ["groom", "bride"], rsvp: false },
+    { id: "wedding", date: "2027-01-23", title: "Wedding", time: "18:30", durationHours: 4, venue: "utalika", place: "Celebration Terrace, 3rd floor",
+      note: "Dinner and the post-wedding reception follow in the Royal Pavilion Hall.",
+      dressCode: "Come in your best Indian attire", sides: ["groom", "bride"] },
     { id: "reception", date: "2027-01-27", title: "Reception", time: "19:00", durationHours: 3, venue: "swayambhu", dressCode: "TODO", sides: ["groom", "bride"] },
   ],
 
+  // Shown under the events as "Where to stay".
   travel: {
-    groomPlanTitle: "Your January dates",
-    groomPlan: [
-      { when: "Sat 23 Jan", what: "Wedding at Utalika ~ The Condoville, Kolkata" },
-      { when: "Wed 27 Jan", what: "Reception at Swayambhu Estate, Dehradun" },
-    ],
-    groomPlanNote: "TODO", // train/flight number, meeting point, return plan
     // { name: "", city: "", sides: ["groom"], address: "", phone: "", mapUrl: "", note: "" }
     hotels: [],
   },
@@ -138,14 +141,6 @@ window.WEDDING = {
     ] },
   ],
 
-  // IMD does not allow its forecast to be embedded, so these open its official page.
-  weather: {
-    url: "https://city.imd.gov.in/citywx/responsive/",
-    cities: [
-      { city: "Kolkata", when: "Wedding · 23 January", typical: "14–26°C", steps: "West Bengal, then Kolkata" },
-      { city: "Dehradun", when: "Reception · 27 January", typical: "5–20°C", steps: "Uttrakhand, then Dehradun" },
-    ],
-  },
 
   rsvp: {
     closesAt: "TODO", // e.g. "2026-12-31T23:59:00+05:30"
@@ -170,9 +165,13 @@ window.WEDDING = {
   },
 
   faq: [
-    { q: "What will the weather be like in Kolkata?", a: "January is Kolkata's pleasant winter season, typically about 14–26°C. Days are mild and evenings are cool, so a light shawl or jacket is enough." },
-    { q: "What will the weather be like in Dehradun?", a: "January in Dehradun is properly cold, typically about 5–20°C, with chilly mornings and nights. Please bring a warm coat, sweater and shawl, especially for the evening reception." },
-    { q: "What should I wear?", a: "Festive Indian or formal wear is always welcome. Any event-specific dress code appears on its card in the Events section." },
+    // link is optional: it adds a link under the answer, with an optional note after it.
+    // IMD does not allow its forecast to be embedded, so the weather answers link to its official page.
+    { q: "What will the weather be like in Kolkata?", a: "January is Kolkata's pleasant winter season, typically about 14–26°C. Days are mild and evenings are cool, so a light shawl or jacket is enough.",
+      link: { url: "https://city.imd.gov.in/citywx/responsive/", label: "Official IMD forecast", note: "Choose West Bengal, then Kolkata. IMD publishes seven days ahead." } },
+    { q: "What will the weather be like in Dehradun?", a: "January in Dehradun is properly cold, typically about 5–20°C, with chilly mornings and nights. Please bring a warm coat, sweater and shawl, especially for the evening reception.",
+      link: { url: "https://city.imd.gov.in/citywx/responsive/", label: "Official IMD forecast", note: "Choose Uttarakhand, then Dehradun. IMD publishes seven days ahead." } },
+    { q: "What should I wear?", a: "Festive Indian or formal wear is always welcome. Any dress code is listed with its event in the Events section." },
     { q: "How do I share my photos?", a: "Open the Share Photos page or scan the QR code on your table. Each guest can upload up to 5 photos." },
     { q: "Can I change my RSVP?", a: "Yes. Submit the form again with the same phone number and your earlier response will be updated." },
   ],

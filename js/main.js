@@ -13,8 +13,6 @@
     $("greetBn").textContent = W.hero.greetingBengali;
     $("groomName").textContent = W.couple.groom.name;
     $("brideName").textContent = W.couple.bride.name;
-    $("invite").textContent = W.hero.invitation;
-    $("heroEyebrow").textContent = W.hero.eyebrow;
     [["wedding", "wed"], ["reception", "rec"]].forEach(function (pair) {
       var e = W.events.filter(function (x) { return x.id === pair[0]; })[0];
       if (!e) return;
@@ -72,16 +70,13 @@
     photos.forEach(function (p) { $("galleryGrid").append(figure(p)); });
   }
 
-  /* Numbers only the sections that are showing, so hidden ones leave no gaps. */
   function renderHeadings() {
-    var n = 0;
     document.querySelectorAll("[data-head]").forEach(function (box) {
       var h = W.headings[box.dataset.head];
       if (box.closest("section").hidden) return;
-      n++;
-      box.replaceChildren(
-        el("p", { class: "eyebrow" }, el("b", { text: String(n).padStart(2, "0") }), el("span", { text: "/" }), el("span", { text: h.label })),
-        el("h2", {}, h.title, " ", el("em", { text: h.italic })));
+      box.replaceChildren(icon("m-alpona", "band-mark"));
+      if (isSet(h.label)) box.append(el("p", { class: "eyebrow", text: h.label }));
+      box.append(el("h2", {}, h.title, " ", el("em", { text: h.italic })));
       if (h.intro) box.append(el("p", { class: "head-intro", text: h.intro }));
     });
   }
@@ -106,76 +101,80 @@
       ctz: "Asia/Kolkata", details: A.hasTime(e) ? "" : "Exact time to be announced on the wedding website.",
     });
   }
-  function icsText(s) { return String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n"); }
-  function downloadIcs(e) {
-    var t = calTimes(e);
-    var lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Manish and Alivia//Wedding//EN", "CALSCALE:GREGORIAN", "BEGIN:VEVENT",
-      "UID:" + e.id + "@manish-weds-alivia", "DTSTAMP:" + stamp(new Date()),
-      t.allDay ? "DTSTART;VALUE=DATE:" + t.start : "DTSTART:" + t.start,
-      t.allDay ? "DTEND;VALUE=DATE:" + t.end : "DTEND:" + t.end,
-      "SUMMARY:" + icsText(calTitle(e)), "LOCATION:" + icsText(A.venueOf(e).name), "END:VEVENT", "END:VCALENDAR"];
-    var url = URL.createObjectURL(new Blob([lines.join("\r\n") + "\r\n"], { type: "text/calendar;charset=utf-8" }));
-    var a = el("a", { href: url, download: e.id + ".ics" });
-    document.body.append(a); a.click(); a.remove();
-    setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+  /* ---------- Events: an agenda per venue, grouped by day, with one shared map ---------- */
+  function shortTime(e) {
+    if (!A.hasTime(e)) return "Time TBA";
+    return A.fmt(A.eventStart(e), { hour: "numeric", minute: "2-digit", hour12: true }).toUpperCase();
   }
 
-  /* ---------- Events ---------- */
+  function agendaRow(e) {
+    var dress = e.dressCode === "" ? "" : isSet(e.dressCode) ? e.dressCode : "Dress code to be shared";
+    var main = e.rsvp !== false;
+    return el("tr", { class: main ? "" : "minor" },
+      el("th", { scope: "row", class: "t" }, shortTime(e), e.onwards && el("span", { class: "onw", text: "onwards" })),
+      el("td", {},
+        el("h4", { text: e.title }),
+        isSet(e.place) && el("p", { class: "ev-line" }, icon("i-pin"), el("span", { text: e.place })),
+        isSet(e.note) && el("p", { class: "ev-note", text: e.note }),
+        dress && el("p", { class: "ev-line dress" }, icon("i-shirt"),
+          el("span", {}, el("b", { text: "Dress code: " }), dress,
+            e.swatches && el("span", { class: "swatches", "aria-hidden": "true" }, e.swatches.map(function (c) { return el("i", { style: "background:" + c }); })))),
+        main && el("a", { class: "cal-link", href: googleCal(e), target: "_blank", rel: "noopener", "aria-label": "Add " + e.title + " to Google Calendar" }, icon("i-cal"), "Add to calendar")));
+  }
+
   function renderEvents() {
+    var groups = [], byVenue = {};
+    W.events.filter(forSide).forEach(function (e) {
+      var k = e.venue || "_none";
+      if (!byVenue[k]) { byVenue[k] = { key: k, days: [], byDay: {} }; groups.push(byVenue[k]); }
+      var g = byVenue[k];
+      if (!g.byDay[e.date]) { g.byDay[e.date] = []; g.days.push(e.date); }
+      g.byDay[e.date].push(e);
+    });
     var list = $("eventList");
-    list.replaceChildren.apply(list, W.events.filter(forSide).map(function (e) {
-      var d = new Date(e.date + "T12:00:00+05:30"), v = A.venueOf(e), time = A.timeLabel(e);
-      var dress = e.dressCode === "" ? "" : isSet(e.dressCode) ? e.dressCode : "Dress code to be shared";
-      return el("li", { class: "event" + (e.rsvp === false ? " minor" : "") },
-        el("div", { class: "event-body" },
-          el("p", { class: "ev-date", text: A.fmt(d, { weekday: "long", day: "numeric", month: "long" }) }),
-          el("h3", { text: e.title }),
-          e.music && el("div", { class: "music", role: "img", "aria-label": "Dhol-damau and shehnai" }, icon("m-dhol"), icon("m-shehnai")),
-          el("ul", { class: "meta" },
-            time && el("li", {}, icon("i-clock"), el("span", { text: time })),
-            v.name && el("li", {}, icon("i-pin"), el("span", { text: v.name })),
-            dress && el("li", {}, icon("i-shirt"), el("span", { text: dress })))),
-        el("div", { class: "actions" },
-          v.mapUrl && el("a", { class: "btn small", href: v.mapUrl, target: "_blank", rel: "noopener" }, icon("i-pin"), "Open in Google Maps"),
-          el("a", { class: "btn small", href: googleCal(e), target: "_blank", rel: "noopener", "aria-label": "Add " + e.title + " to Google Calendar" }, icon("i-cal"), "Add to Calendar"),
-          el("button", { class: "btn small", type: "button", "aria-label": "Download " + e.title + " calendar file", onclick: function () { downloadIcs(e); } }, ".ics")));
+    list.replaceChildren.apply(list, groups.map(function (g) {
+      var place = W.venues[g.key], first = g.byDay[g.days[0]][0], v = A.venueOf(first);
+      var city = place ? place.city : first.venueHint || "";
+      return el("article", { class: "venue-block" },
+        el("header", { class: "venue-head" },
+          isSet(city) && el("p", { class: "venue-city", text: city }),
+          el("h3", {}, el("span", { class: "pin", "aria-hidden": "true", text: "📍" }), place ? place.name : v.name || "Venue to be announced"),
+          place && isSet(place.address) && el("p", { class: "venue-addr", text: place.address })),
+        el("div", { class: "venue-grid" },
+          el("div", { class: "days" }, g.days.map(function (date) {
+            var d = new Date(date + "T12:00:00+05:30");
+            return el("table", { class: "day" },
+              el("caption", {},
+                el("span", { class: "day-num", text: A.fmt(d, { day: "numeric" }) }),
+                el("span", { class: "day-mon", text: A.fmt(d, { month: "short" }) }),
+                el("span", { class: "day-name", text: A.fmt(d, { weekday: "long" }) })),
+              el("thead", { class: "vh" }, el("tr", {}, el("th", { scope: "col", text: "Time" }), el("th", { scope: "col", text: "Event" }))),
+              el("tbody", {}, g.byDay[date].map(agendaRow)));
+          })),
+          place && el("div", { class: "venue-map" },
+            isSet(place.embedUrl)
+              ? el("iframe", { class: "map", src: place.embedUrl, title: "Map of " + place.name, loading: "lazy", referrerpolicy: "no-referrer-when-downgrade", allowfullscreen: true })
+              : el("div", { class: "map map-soon", text: "Map coming soon" }),
+            isSet(place.mapUrl) && el("a", { class: "btn small", href: place.mapUrl, target: "_blank", rel: "noopener" }, icon("i-pin"), "Open in Google Maps"))));
     }));
   }
 
-  function renderVenues() {
-    var names = Object.keys(W.venues);
-    $("venueList").classList.add("pair");
-    names.forEach(function (k) {
-      var v = W.venues[k];
-      $("venueList").append(el("article", { class: "card venue" },
-        el("h3", { text: v.name }),
-        el("p", { text: isSet(v.address) ? v.address : v.city }),
-        isSet(v.embedUrl)
-          ? el("iframe", { class: "map", src: v.embedUrl, title: "Map of " + v.name, loading: "lazy", referrerpolicy: "no-referrer-when-downgrade", allowfullscreen: true })
-          : el("div", { class: "map map-soon", text: "Map coming soon" }),
-        isSet(v.mapUrl) && el("div", { class: "actions" }, el("a", { class: "btn small", href: v.mapUrl, target: "_blank", rel: "noopener" }, icon("i-pin"), "Open in Google Maps"))));
-    });
-  }
-
   function renderTravel() {
-    var t = W.travel, box = $("groomTravel");
-    box.replaceChildren();
-    if (t.groomPlan.length) {
-      box.append(el("article", { class: "card" },
-        el("h3", { text: t.groomPlanTitle }),
-        el("ol", { class: "steps" }, t.groomPlan.map(function (s) { return el("li", {}, el("b", { text: s.when }), el("span", { text: s.what })); })),
-        el("p", { class: isSet(t.groomPlanNote) ? "" : "soon", text: isSet(t.groomPlanNote) ? t.groomPlanNote : "Train or flight details will be shared soon." })));
-    }
+    var t = W.travel, cards = [];
     var hotels = (t.hotels || []).filter(function (h) { return isSet(h.name) && (side === "all" || !h.sides || h.sides.indexOf(side) >= 0); });
-    var list = $("hotelList");
-    list.classList.toggle("pair", hotels.length > 1);
-    list.replaceChildren.apply(list, hotels.length ? hotels.map(function (h) {
-      return el("article", { class: "card" }, el("h3", { text: h.name }),
+    hotels.forEach(function (h) {
+      cards.push(el("article", { class: "card" }, el("h3", { text: h.name }),
         isSet(h.city) && el("p", { text: h.city }), isSet(h.address) && el("p", { text: h.address }), isSet(h.note) && el("p", { text: h.note }),
         el("div", { class: "actions" },
           isSet(h.phone) && el("a", { class: "btn small", href: "tel:+" + h.phone.replace(/\D/g, "") }, "Call hotel"),
-          isSet(h.mapUrl) && el("a", { class: "btn small", href: h.mapUrl, target: "_blank", rel: "noopener" }, icon("i-pin"), "Map")));
-    }) : [el("p", { class: "card soon", text: "Hotel details will be shared soon. Tell us in your RSVP if you need accommodation." })]);
+          isSet(h.mapUrl) && el("a", { class: "btn small", href: h.mapUrl, target: "_blank", rel: "noopener" }, icon("i-pin"), "Map"))));
+    });
+    if (!hotels.length) {
+      cards.push(el("p", { class: "card stay-soon soon", text: "Hotel details will be shared soon. Tell us in your RSVP if you need accommodation." }));
+    }
+    var list = $("travelList");
+    list.classList.toggle("pair", cards.length > 1);
+    list.replaceChildren.apply(list, cards);
   }
 
   function renderContacts() {
@@ -204,19 +203,15 @@
     });
   }
 
-  function renderWeather() {
-    W.weather.cities.forEach(function (c) {
-      $("weatherList").append(el("article", { class: "card weather" },
-        el("p", { class: "ev-date", text: c.when }), el("h3", { text: c.city }),
-        el("p", { class: "temp", text: c.typical }),
-        el("p", { class: "temp-note", text: "Typical January range, not a forecast" }),
-        el("a", { class: "btn wide", href: W.weather.url, target: "_blank", rel: "noopener", "aria-label": "Open the official IMD forecast for " + c.city }, "Official IMD forecast", icon("i-arrow")),
-        el("p", { class: "temp-note", text: "On the IMD page, choose " + c.steps + "." })));
-    });
-  }
-
   function renderFaq() {
-    W.faq.forEach(function (f) { $("faqList").append(el("details", {}, el("summary", { text: f.q }), el("p", { text: f.a }))); });
+    W.faq.forEach(function (f) {
+      $("faqList").append(el("details", {}, el("summary", { text: f.q }),
+        el("div", { class: "faq-a" },
+          el("p", { text: f.a }),
+          f.link && el("p", { class: "faq-link" },
+            el("a", { href: f.link.url, target: "_blank", rel: "noopener" }, f.link.label, icon("i-arrow")),
+            isSet(f.link.note) && el("span", { text: f.link.note })))));
+    });
   }
 
   /* ---------- RSVP ---------- */
@@ -336,7 +331,18 @@
       menu.setAttribute("aria-expanded", String(open));
       menu.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     }
-    function onScroll() { header.classList.toggle("solid", window.scrollY > 40); }
+    var toTop = $("toTop"), footer = document.querySelector(".footer");
+    function onScroll() {
+      header.classList.toggle("solid", window.scrollY > 40);
+      var far = window.scrollY > window.innerHeight * 1.5;
+      var nearFooter = footer.getBoundingClientRect().top < window.innerHeight - 40;
+      toTop.classList.toggle("show", far && !nearFooter);
+    }
+    toTop.addEventListener("click", function () {
+      var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
+      $("brand").focus({ preventScroll: true });
+    });
     menu.addEventListener("click", function () { setMenu(!header.classList.contains("open")); });
     links.forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
     document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") setMenu(false); });
@@ -356,7 +362,7 @@
     links.forEach(function (a) { var t = document.querySelector(a.getAttribute("href")); if (t) io.observe(t); });
   }
 
-  renderHero(); renderStory(); renderGallery(); renderHeadings(); renderVenues(); renderPlaces(); renderWeather(); renderFaq();
+  renderHero(); renderStory(); renderGallery(); renderHeadings(); renderPlaces(); renderFaq();
   if (!fixedSide && W.events.some(function (e) { return e.sides.length < 2; })) {
     $("sideToggle").hidden = false;
     $("sideToggle").addEventListener("click", function (ev) { var b = ev.target.closest("button"); if (b) applySide(b.dataset.side); });
