@@ -65,16 +65,20 @@
 
   function renderGallery() {
     var photos = (W.gallery || []).filter(function (p) { return isSet(p.src); });
-    if (!photos.length) { document.querySelector('[data-nav="gallery"]').hidden = true; return; }
+    if (!photos.length) return;
     $("gallery").hidden = false;
     photos.forEach(function (p) { $("galleryGrid").append(figure(p)); });
+  }
+
+  function flower(name, cls, w, h) {
+    return el("img", { src: "images/flowers/" + name + ".png", alt: "", class: cls, width: w, height: h });
   }
 
   function renderHeadings() {
     document.querySelectorAll("[data-head]").forEach(function (box) {
       var h = W.headings[box.dataset.head];
       if (box.closest("section").hidden) return;
-      box.replaceChildren(icon("m-alpona", "band-mark"));
+      box.replaceChildren(flower("shiuli", "band-mark", 62, 62));
       if (isSet(h.label)) box.append(el("p", { class: "eyebrow", text: h.label }));
       box.append(el("h2", {}, h.title, " ", el("em", { text: h.italic })));
       if (h.intro) box.append(el("p", { class: "head-intro", text: h.intro }));
@@ -135,7 +139,9 @@
     list.replaceChildren.apply(list, groups.map(function (g) {
       var place = W.venues[g.key], first = g.byDay[g.days[0]][0], v = A.venueOf(first);
       var city = place ? place.city : first.venueHint || "";
-      return el("article", { class: "venue-block" },
+      var hang = place && place.motif === "buransh";
+      return el("article", { class: "venue-block" + (hang ? " has-buransh" : "") },
+        hang && flower("buransh", "hang", 560, 356),
         el("header", { class: "venue-head" },
           isSet(city) && el("p", { class: "venue-city", text: city }),
           el("h3", {}, el("span", { class: "pin", "aria-hidden": "true", text: "📍" }), place ? place.name : v.name || "Venue to be announced"),
@@ -359,7 +365,11 @@
         });
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
-    links.forEach(function (a) { var t = document.querySelector(a.getAttribute("href")); if (t) io.observe(t); });
+    links.forEach(function (a) {
+      var href = a.getAttribute("href");
+      var t = href.charAt(0) === "#" && document.querySelector(href);
+      if (t) io.observe(t);
+    });
   }
 
   renderHero(); renderStory(); renderGallery(); renderHeadings(); renderPlaces(); renderFaq();

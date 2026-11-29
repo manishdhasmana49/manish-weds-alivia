@@ -33,7 +33,7 @@ window.WEDDING = {
 
   // Section headings: the title is upright and the second line is italic.
   headings: {
-    story: { label: "Our Story", title: "It began at", italic: "IIT Bombay." },
+    story: { label: "Our Story", title: "It began", italic: "on campus." },
     // Leave label as "" to show no small line above the heading.
     events: { label: "Events", title: "Celebrate", italic: "with us.", intro: "We cordially invite you to join us for the joyous occasion." },
     gallery: { label: "Little Moments", title: "A few of", italic: "our favourites." },
@@ -47,7 +47,7 @@ window.WEDDING = {
   // photos: [{ src: "images/photos/us.jpg", alt: "Manish and Alivia in Mussoorie", caption: "Mussoorie, 2024" }]
   story: {
     paragraphs: [
-      "We met at IIT Bombay, where Manish was doing his PhD and Alivia her Master's in Design.",
+      "We met at IIT Bombay, where we were pursuing a PhD and a Master's in Design.",
       "From that campus, our story has wandered through concerts, hill roads and long rides. Now it brings our two homes together, the Garhwal hills and Bengal.",
     ],
     photos: [
@@ -105,7 +105,7 @@ window.WEDDING = {
       note: "Music, dance and a chance to get to know the couple.",
       dressCode: "Indo-western party attire",
       swatches: ["#0F6B4F", "#1F3F8A", "#9B1B30", "#5B2A86"], sides: ["groom", "bride"] },
-    { id: "haldi", date: "2027-01-23", title: "Gaye Holud (Haldi)", time: "08:30", onwards: true, durationHours: 3, venue: "utalika", place: "Royal Pavilion Hall",
+    { id: "haldi", date: "2027-01-23", title: "Gaye Holud (Haldi)", time: "09:00", onwards: true, durationHours: 3, venue: "utalika", place: "Royal Pavilion Hall",
       dressCode: "Anything yellow, orange or pink", swatches: ["#F2C230", "#E8833A", "#E58FA6"], sides: ["groom", "bride"] },
     { id: "lunch", date: "2027-01-23", title: "Lunch", time: "12:00", onwards: true, durationHours: 2, venue: "utalika", dressCode: "", sides: ["groom", "bride"], rsvp: false },
     { id: "baraat", date: "2027-01-23", title: "Baraat arrives", time: "16:30", onwards: true, durationHours: 2, venue: "utalika", dressCode: "", sides: ["groom", "bride"], rsvp: false },
@@ -125,11 +125,12 @@ window.WEDDING = {
   places: [
     { city: "Kolkata", items: [
       { name: "Victoria Memorial", note: "The city's marble landmark, with a museum and gardens." },
-      { name: "Howrah Bridge and Mullick Ghat Flower Market", note: "Best early in the morning, when the market is in full colour." },
+      { name: "Howrah Bridge", note: "The great steel bridge over the Hooghly, and a symbol of the city." },
+      { name: "Princep Ghat", note: "A riverside promenade on the Hooghly, lovely around sunset." },
       { name: "Dakshineswar Kali Temple", note: "A revered riverside temple on the Hooghly." },
-      { name: "Kumartuli, Kolkata", label: "Kumartuli", note: "The potters' quarter where Durga idols are made by hand." },
       { name: "Indian Museum, Kolkata", label: "Indian Museum", note: "India's oldest museum, in the heart of the city." },
       { name: "Park Street, Kolkata", label: "Park Street", note: "Classic restaurants, bakeries and old Kolkata charm." },
+      { name: "Darjeeling, West Bengal", label: "Darjeeling or Kalimpong", note: "Further off: hill stations in north Bengal. Take an overnight train or a flight to Bagdogra, then drive up." },
     ] },
     { city: "Dehradun", items: [
       { name: "Forest Research Institute, Dehradun", label: "Forest Research Institute", note: "A grand colonial-era campus set in wide green grounds." },
