@@ -65,7 +65,7 @@
 
   function renderGallery() {
     var photos = (W.gallery || []).filter(function (p) { return isSet(p.src); });
-    if (!photos.length) return;
+    if (W.showGallery === false || !photos.length) return;
     $("gallery").hidden = false;
     photos.forEach(function (p) { $("galleryGrid").append(figure(p)); });
   }

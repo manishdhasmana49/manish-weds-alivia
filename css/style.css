@@ -115,13 +115,15 @@ a { color: inherit; }
 .frame img { width: 100%; height: 100%; object-fit: cover; }
 .frame figcaption { margin-top: 12px; font: italic 400 1.2rem/1.25 var(--display); color: var(--muted); text-align: center; }
 .story-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; max-width: 760px; margin: 44px auto 0; }
-.story-photos .frame img { aspect-ratio: 3/4.4; height: auto; border-radius: 999px; border: 1px solid rgb(213 179 93 / .6); padding: 6px; background: transparent; }
+.story-photos .frame img { aspect-ratio: 3/4.4; height: auto; border-radius: 999px; border: 1px solid rgb(213 179 93 / .6); padding: 4px; background: transparent; }
+/* Third story photo is a 4-panel collage: full width, square, never cropped */
+.story-photos .frame:nth-child(3) { grid-column: 1 / -1; }
+.story-photos .frame:nth-child(3) img { aspect-ratio: 1 / 1; object-fit: contain; border-radius: var(--radius); }
 .dark .frame figcaption { color: rgb(255 255 255 / .78); }
 .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px 12px; margin-top: 44px; }
 .gallery .frame figcaption { font-size: 1.05rem; }
-.gallery .frame img { aspect-ratio: 4/5; height: auto; border-radius: 999px 999px var(--radius) var(--radius); }
-.gallery .frame:last-child:nth-child(odd) { grid-column: 1 / -1; }
-.gallery .frame:last-child:nth-child(odd) img { aspect-ratio: 16/10; }
+.gallery .frame img { aspect-ratio: 4/5; height: auto; border-radius: 999px; border: 1px solid rgb(213 179 93 / .8); padding: 6px; background: transparent; }
+.gallery .frame:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 6px); }
 
 /* Events, with venue map and travel */
 .toggle { display: flex; margin: 28px auto 0; max-width: 440px; border-bottom: 1px solid var(--line); }
@@ -289,9 +291,9 @@ input::placeholder, textarea::placeholder { color: #8A6E58; }
   .pick { grid-template-columns: 1fr 1fr; }
   .gallery { grid-template-columns: repeat(3, 1fr); gap: 64px 28px; }
   .gallery .frame figcaption { font-size: 1.2rem; }
-  .gallery .frame:last-child:nth-child(odd) { grid-column: auto; }
-  .gallery .frame:last-child:nth-child(odd) img { aspect-ratio: 4/5; }
+  .gallery .frame:last-child:nth-child(odd) { grid-column: auto; width: auto; }
   .story-photos { gap: 40px; }
+  .story-photos .frame img { padding: 6px; }
   .foot-row { grid-template-columns: 1fr 1fr auto; align-items: center; }
   .venue-block { padding: 32px; }
   .day th.t { width: 120px; }

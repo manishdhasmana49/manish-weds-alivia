@@ -36,7 +36,7 @@ window.WEDDING = {
     story: { label: "Our Story", title: "It began", italic: "on campus." },
     // Leave label as "" to show no small line above the heading.
     events: { label: "Events", title: "Celebrate", italic: "with us.", intro: "We cordially invite you to join us for the joyous occasion." },
-    gallery: { label: "Little Moments", title: "A few of", italic: "our favourites." },
+    gallery: { label: "Milestones", title: "Every little step", italic: "led to this." },
     rsvp: { label: "", title: "Say you'll", italic: "be there." },
     contacts: { label: "Contacts", title: "In case you", italic: "need help." },
     places: { label: "While You're Here", title: "Stay a little,", italic: "explore a little." },
@@ -47,14 +47,19 @@ window.WEDDING = {
   // photos: [{ src: "images/photos/us.jpg", alt: "Manish and Alivia in Mussoorie", caption: "Mussoorie, 2024" }]
   story: {
     paragraphs: [
-      "We met at IIT Bombay, where we were pursuing a PhD and a Master's in Design.",
-      "From that campus, our story has wandered through concerts, hill roads and long rides. Now it brings our two homes together, the Garhwal hills and Bengal.",
+      "Our story began at IIT Bombay in 2023, where Manish was pursuing his PhD in Climate Science and Alivia was doing a Master's in Interaction Design.",
+      "What started as two people crossing paths on campus soon blossomed into a beautiful journey of its own. From little dates and visits across cities, we slowly became each other's favourite adventure. Two worlds came together — the Garhwal hills and the Bengal rivers — and found a home in each other.",
     ],
     photos: [
-      { src: "images/photos/first-meet-2.jpg", alt: "Manish on a tree-lined campus road at IIT Bombay, taking a photo", caption: "IIT Bombay, where it all began" },
-      { src: "images/photos/first-meet.jpg", alt: "Alivia standing beneath a large tree on a campus road", caption: "Where we first met" },
+      { src: "images/photos/first-meet-2.jpg", alt: "Manish on a tree-lined campus road at IIT Bombay, taking a photo" },
+      { src: "images/photos/first-meet-3.jpg", alt: "Alivia beneath a large tree on a sunlit campus road, taking a photo" },
+      { src: "images/photos/convocation.jpg", alt: "Four photos from each other's convocations at IIT Bombay: two car selfies in convocation stoles, the two of them at IDC, and outside Convocation Hall" },
     ],
   },
+
+  // Milestones ("Every little step led to this"). Hidden while captions are being written:
+  // change showGallery to true to put the section back on the site.
+  showGallery: false,
 
   // The photo gallery is hidden until you add at least one photo (same format as above).
   // Replace each "Caption coming soon" with your own caption. Use "" to show no caption.
