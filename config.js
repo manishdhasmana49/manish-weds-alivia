@@ -151,7 +151,7 @@ window.WEDDING = {
   rsvp: {
     closesAt: "TODO", // e.g. "2026-12-31T23:59:00+05:30"
     maxGuests: 10,
-    foodOptions: ["Vegetarian", "Jain", "Non-vegetarian"],
+    foodOptions: ["Vegetarian", "Non-vegetarian"],
   },
 
   photos: {
