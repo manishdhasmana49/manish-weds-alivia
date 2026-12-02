@@ -9,8 +9,9 @@ var GITHUB_REPO = 'manishdhasmana49/manish-weds-alivia-rsvps';
 var RSVP_FILE = 'rsvps.csv';
 var RSVP_COLUMNS = [
   ['First Submitted', 'firstSubmitted'], ['Last Updated', 'updated'], ['Name', 'name'], ['Phone', 'phone'],
-  ['Side', 'side'], ['Attending', 'attending'], ['Guests', 'guests'], ['Events', 'events'], ['Arrival', 'arrival'],
-  ['Departure', 'departure'], ['With Dehradun Group', 'withGroup'], ['Accommodation', 'accommodation'],
+  ['Side', 'side'], ['Attending', 'attending'], ['Guests', 'guests'], ['Events', 'events'],
+  ['Stay Kolkata', 'accKolkata'], ['Stay Kolkata Note', 'accKolkataNote'],
+  ['Stay Dehradun', 'accDehradun'], ['Stay Dehradun Note', 'accDehradunNote'],
   ['Food', 'food'], ['Message', 'message'],
 ];
 var UPLOAD_LOG = 'uploads-log.json';
@@ -76,8 +77,9 @@ function saveRsvp_(b) {
   var record = {
     firstSubmitted: now, updated: now, name: name, phone: phone, side: side, attending: attending, guests: guests,
     events: yes && Array.isArray(b.events) ? b.events.slice(0, 20).map(function (x) { return clean_(x, 80); }) : [],
-    arrival: yes ? dateText_(b.arrival) : '', departure: yes ? dateText_(b.departure) : '',
-    withGroup: yes && side === 'groom' ? yesNo_(b.withGroup) : '', accommodation: yes ? yesNo_(b.accommodation) : '',
+    accKolkata: yes ? stayChoice_(b.accKolkata) : '', accDehradun: yes ? stayChoice_(b.accDehradun) : '',
+    accKolkataNote: yes && b.accKolkata === 'other' ? clean_(b.accKolkataNote, 200) : '',
+    accDehradunNote: yes && b.accDehradun === 'other' ? clean_(b.accDehradunNote, 200) : '',
     food: yes ? clean_(b.food, 30) : '', message: clean_(b.message, 1000),
   };
 
@@ -295,9 +297,8 @@ function cleanDevice_(value) {
   return /^[A-Za-z0-9-]{8,64}$/.test(id) ? id : '';
 }
 
-function dateText_(value) {
-  var text = String(value || '');
-  return /^\d{4}-\d{2}-\d{2}$/.test(text) ? text : '';
+function stayChoice_(value) {
+  return value === 'other' ? value : yesNo_(value);
 }
 
 function yesNo_(value) {

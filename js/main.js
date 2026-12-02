@@ -246,7 +246,6 @@
       return el("label", {}, el("input", { type: "checkbox", name: "events", value: e.title, checked: !!keep[e.title] }),
         el("span", { text: e.title + " · " + A.fmt(new Date(e.date + "T12:00:00+05:30"), { day: "numeric", month: "short" }) }));
     }));
-    $("groupField").hidden = s !== "groom";
   }
 
   function validate() {
@@ -258,8 +257,9 @@
       var g = Number(val("guests"));
       ok = setErr("fGuests-err", "fGuests", Number.isInteger(g) && g >= 1 && g <= W.rsvp.maxGuests ? "" : "Please enter between 1 and " + W.rsvp.maxGuests + " guests.") && ok;
       ok = setErr("events-err", null, form.querySelector('[name="events"]:checked') ? "" : "Please choose at least one event.") && ok;
-      var a = val("arrival"), d = val("departure");
-      ok = setErr("fDeparture-err", "fDeparture", a && d && d < a ? "Departure cannot be before arrival." : "") && ok;
+      ["Kolkata", "Dehradun"].forEach(function (c) {
+        ok = setErr("fAcc" + c + "Note-err", "fAcc" + c + "Note", val("acc" + c) === "other" && !val("acc" + c + "Note").trim() ? "Please tell us what you need." : "") && ok;
+      });
     }
     return ok;
   }
@@ -280,6 +280,7 @@
     form.addEventListener("change", function (ev) {
       if (ev.target.name === "side") renderRsvpEvents();
       if (ev.target.name === "attending") $("yesFields").hidden = ev.target.value !== "yes";
+      if (ev.target.name === "accKolkata" || ev.target.name === "accDehradun") $(ev.target.name + "NoteField").hidden = ev.target.value !== "other";
     });
     $("rsvpEdit").addEventListener("click", function () { $("rsvpDone").hidden = true; form.hidden = false; $("fName").focus(); });
 
@@ -298,9 +299,10 @@
         name: val("name").trim(), phone: normPhone(val("phone")), side: rsvpSide(), attending: val("attending"),
         guests: yes ? Number(val("guests")) : 0,
         events: yes ? Array.from(form.querySelectorAll('[name="events"]:checked'), function (c) { return c.value; }) : [],
-        arrival: yes ? val("arrival") : "", departure: yes ? val("departure") : "",
-        withGroup: yes && rsvpSide() === "groom" ? val("withGroup") : "",
-        accommodation: yes ? val("accommodation") : "", food: yes ? val("food") : "", message: val("message").trim(),
+        accKolkata: yes ? val("accKolkata") : "", accDehradun: yes ? val("accDehradun") : "",
+        accKolkataNote: yes && val("accKolkata") === "other" ? val("accKolkataNote").trim() : "",
+        accDehradunNote: yes && val("accDehradun") === "other" ? val("accDehradunNote").trim() : "",
+        food: yes ? val("food") : "", message: val("message").trim(),
       };
       var btn = $("rsvpSubmit");
       btn.disabled = true; btn.textContent = "Sending…";

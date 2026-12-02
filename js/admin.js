@@ -7,8 +7,8 @@
     var d = new Date(iso);
     return isNaN(d) ? "" : A.fmt(d, { day: "numeric", month: "short", hour: "numeric", minute: "2-digit", hour12: true });
   }
-  function day(s) { return s ? A.fmt(new Date(s + "T12:00:00+05:30"), { day: "numeric", month: "short" }) : ""; }
   function word(v) { return v === "yes" ? "Yes" : v === "no" ? "No" : ""; }
+  function stay(v, note) { return v === "other" ? "Other" + (note ? ": " + note : "") : word(v); }
   function row(label, value) {
     return value === "" || value == null ? null : el("div", {}, el("dt", { text: label }), el("dd", { text: String(value) }));
   }
@@ -30,8 +30,7 @@
           row("Side", r.side === "groom" ? "Groom's side" : "Bride's side"),
           r.attending === "yes" ? row("Guests", r.guests) : null,
           row("Events", (r.events || []).join(", ")),
-          row("Arrival", day(r.arrival)), row("Departure", day(r.departure)),
-          row("With Dehradun group", word(r.withGroup)), row("Accommodation", word(r.accommodation)),
+          row("Stay in Kolkata", stay(r.accKolkata, r.accKolkataNote)), row("Stay in Dehradun", stay(r.accDehradun, r.accDehradunNote)),
           row("Food", r.food), row("Message", r.message), row("Last updated", when(r.updated))));
     }));
   }

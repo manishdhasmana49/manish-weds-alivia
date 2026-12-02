@@ -179,6 +179,8 @@ window.WEDDING = {
       link: { url: "https://city.imd.gov.in/citywx/responsive/", label: "Official IMD forecast", note: "Choose Uttarakhand, then Dehradun. IMD publishes seven days ahead." } },
     { q: "What should I wear?", a: "Festive Indian or formal wear is always welcome. Any dress code is listed with its event in the Events section." },
     { q: "How do I share my photos?", a: "Open the Share Photos page or scan the QR code on your table. Each guest can upload up to 5 photos." },
+    { q: "What about gifts?", a: "Your presence is our gift, and we would be truly happy to simply have you there to celebrate with us. If you would still like some direction, we have put together a short list of things we love.",
+      link: { url: "wishlist.html", label: "A few things we love" } },
     { q: "Can I change my RSVP?", a: "Yes. Submit the form again with the same phone number and your earlier response will be updated." },
   ],
 
