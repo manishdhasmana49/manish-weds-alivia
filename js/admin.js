@@ -122,7 +122,9 @@
           row("Events", (r.events || []).join(", ")),
           row("Stay in Kolkata", stay(r.accKolkata, r.accKolkataNote)), row("Stay in Dehradun", stay(r.accDehradun, r.accDehradunNote)),
           row("Food", r.food), row("Message", r.message), row("Last updated", when(r.updated))),
-        el("div", { class: "admin-card-actions" }, el("button", { class: "btn small danger", type: "button", text: "Delete", onclick: function (ev) { remove(r, ev.currentTarget); } })));
+        el("div", { class: "admin-card-actions" },
+          el("button", { class: "btn small", type: "button", text: "Edit", onclick: function () { openForm(r); } }),
+          el("button", { class: "btn small danger", type: "button", text: "Delete", onclick: function (ev) { remove(r, ev.currentTarget); } })));
     }));
   }
 
@@ -170,20 +172,46 @@
   var form = $("addForm");
   function val(name) { var c = form.querySelector('[name="' + name + '"]:checked'); return c ? c.value : (form.elements[name] && form.elements[name].value) || ""; }
 
-  function openAdd() {
+  var editing = null; // the RSVP being edited, or null when adding a new one
+
+  function unique(list) { return list.filter(function (x, i) { return x && list.indexOf(x) === i; }); }
+  function check(name, value) { var c = form.querySelector('[name="' + name + '"][value="' + CSS.escape(value || "") + '"]'); if (c) c.checked = true; }
+
+  /* Opens the form empty to add an RSVP, or filled in with r's answers to edit it. */
+  function openForm(r) {
+    editing = r || null;
     form.reset();
-    $("aEvents").replaceChildren.apply($("aEvents"), rsvpEvents().map(function (t) {
+    // Keep an event or food choice the guest picked even if it is no longer offered, so editing never drops it.
+    $("aEvents").replaceChildren.apply($("aEvents"), unique(rsvpEvents().concat(r ? r.events || [] : [])).map(function (t) {
       return el("label", {}, el("input", { type: "checkbox", name: "events", value: t }), el("span", { text: t }));
     }));
-    $("aFood").replaceChildren.apply($("aFood"), W.rsvp.foodOptions.map(function (f) {
+    $("aFood").replaceChildren.apply($("aFood"), unique(W.rsvp.foodOptions.concat(r && r.food ? [r.food] : [])).map(function (f) {
       return el("label", {}, el("input", { type: "radio", name: "food", value: f }), el("span", { text: f }));
     }));
-    $("aYes").hidden = true; $("aAccKolkataNoteField").hidden = true; $("aAccDehradunNoteField").hidden = true;
+    $("addTitle").textContent = r ? "Edit " + r.name + "'s RSVP" : "Add an RSVP";
+    $("addHint").textContent = r ? "The mobile number identifies this RSVP, so it can't be changed here. To change it, add a new RSVP and delete this one."
+      : "If someone has already replied with this mobile number, their RSVP is replaced.";
+    $("aPhone").readOnly = !!r;
+    $("addSave").textContent = r ? "Save changes" : "Save RSVP";
+    if (r) {
+      $("aName").value = r.name; $("aPhone").value = r.phone;
+      check("side", r.side); check("attending", r.attending);
+      $("aGuests").value = r.guests || 1;
+      (r.events || []).forEach(function (t) { check("events", t); });
+      check("accKolkata", r.accKolkata); check("accDehradun", r.accDehradun);
+      $("aAccKolkataNote").value = r.accKolkataNote || ""; $("aAccDehradunNote").value = r.accDehradunNote || "";
+      check("food", r.food);
+      $("aMessage").value = r.message || "";
+    }
+    $("aYes").hidden = !r || r.attending !== "yes";
+    $("aAccKolkataNoteField").hidden = !r || r.accKolkata !== "other";
+    $("aAccDehradunNoteField").hidden = !r || r.accDehradun !== "other";
     $("addStatus").textContent = "";
     form.hidden = false; $("addBtn").hidden = true;
-    $("aName").focus();
+    form.scrollIntoView({ behavior: "smooth", block: "start" });
+    $("aName").focus({ preventScroll: true });
   }
-  function closeAdd() { form.hidden = true; $("addBtn").hidden = false; }
+  function closeAdd() { form.hidden = true; $("addBtn").hidden = false; editing = null; }
 
   form.addEventListener("change", function (ev) {
     var n = ev.target.name;
@@ -208,7 +236,8 @@
       : "";
     if (problem) { status.textContent = problem; return; }
     var existing = rows.filter(function (r) { return r.phone === digits; })[0];
-    if (existing && !confirm(existing.name + " has already replied with this number. Replace their RSVP?")) return;
+    var wasEditing = !!editing;
+    if (existing && !wasEditing && !confirm(existing.name + " has already replied with this number. Replace their RSVP?")) return;
 
     var payload = {
       password: password, name: val("name").trim(), phone: digits, side: val("side"), attending: val("attending"), guests: yes ? guests : 0,
@@ -222,7 +251,7 @@
     $("addSave").disabled = true;
     A.api("admin_save", payload, 30000).then(function () {
       closeAdd();
-      return load($("refreshBtn")).then(function () { say((existing ? "Replaced" : "Added") + " the RSVP from " + payload.name + ".", true); });
+      return load($("refreshBtn")).then(function () { say((wasEditing ? "Saved changes to" : existing ? "Replaced" : "Added") + " the RSVP from " + payload.name + ".", true); });
     }).catch(function (err) { failed(err, status); }).finally(function () { $("addSave").disabled = false; });
   });
 
@@ -267,7 +296,7 @@
   });
   $("refreshBtn").addEventListener("click", function () { say(""); load($("refreshBtn")); });
   $("lockBtn").addEventListener("click", function () { $("loginStatus").textContent = ""; lock(); });
-  $("addBtn").addEventListener("click", openAdd);
+  $("addBtn").addEventListener("click", function () { openForm(null); });
   $("addCancel").addEventListener("click", closeAdd);
   $("csvBtn").addEventListener("click", downloadCsv);
   $("fSearch").addEventListener("input", function () { filters.q = $("fSearch").value; render(); });

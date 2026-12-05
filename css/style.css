@@ -320,7 +320,8 @@ input::placeholder, textarea::placeholder { color: #8A6E58; }
 .chart-bar { grid-column: 1 / -1; height: 6px; background: var(--base); border-radius: 3px; overflow: hidden; }
 .chart-row:hover .chart-bar, .chart-row.on .chart-bar { background: var(--white); }
 .chart-bar i { display: block; height: 100%; background: var(--leaf); border-radius: 3px; transition: width .3s; }
-.admin-card-actions { display: flex; justify-content: flex-end; margin-top: 12px; }
+.admin-card-actions { display: flex; justify-content: flex-end; gap: 7px; margin-top: 12px; }
+.admin-add input[readonly] { background: var(--base); color: var(--muted); }
 .admin-list { list-style: none; display: grid; gap: 12px; margin: 0; padding: 0; }
 .admin-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
 .admin-top h2 { color: var(--ink); font-size: 1.8rem; letter-spacing: -.01em; text-transform: none; overflow-wrap: anywhere; }
