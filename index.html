@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Manish &amp; Alivia · 23 January 2027</title>
   <meta name="description" content="Join Manish and Alivia as the Garhwal hills meet Bengal. Events, travel, RSVP and photos for their wedding on 23 January 2027.">
-  <meta name="theme-color" content="#16200C">
+  <meta name="theme-color" content="#140A0C">
   <link rel="canonical" href="https://manishdhasmana49.github.io/manish-weds-alivia/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Manish &amp; Alivia">
@@ -53,7 +53,7 @@
       <path fill="#56607A" d="M0 590c180-70 330-74 500-26 170-60 340-58 500 4 160-44 300-40 440 16v316H0Z"/>
       <path fill="#3A4559" d="M0 680c220-56 410-48 620 2 240-58 520-52 820 18v200H0Z"/>
       <g color="#1A2230"><use href="images/motifs.svg#m-deodar" x="30" y="560" width="96" height="192"/><use href="images/motifs.svg#m-deodar" x="118" y="620" width="66" height="132"/><use href="images/motifs.svg#m-deodar" x="1210" y="560" width="96" height="192"/><use href="images/motifs.svg#m-deodar" x="1300" y="610" width="70" height="140"/><use href="images/motifs.svg#m-deodar" x="1120" y="640" width="54" height="108"/></g>
-      <path fill="#16200C" d="M0 750c300-40 720-44 1440 0v150H0Z"/>
+      <path fill="#140A0C" d="M0 750c300-40 720-44 1440 0v150H0Z"/>
     </svg>
     <img class="hero-photo" id="heroPhoto" alt="" fetchpriority="high" decoding="async" hidden>
     <div class="hero-shade" aria-hidden="true"></div>
@@ -124,13 +124,17 @@
     <section id="story" class="section dark" hidden>
       <div class="wrap">
         <div class="head" data-head="story"></div>
-        <div id="storyBody" class="prose"></div>
-        <div id="storyPhotos" class="story-photos"></div>
+        <div id="storyBody"></div>
       </div>
     </section>
 
     <section id="gallery" class="section" hidden>
-      <div class="wrap"><div class="head" data-head="gallery"></div><div class="gallery" id="galleryGrid"></div></div>
+      <div class="wrap"><div class="head" data-head="gallery"></div></div>
+      <div class="marquee-wrap">
+        <div class="marquee" id="galleryGrid"><div class="marquee-track"></div></div>
+        <button type="button" class="marquee-btn prev" aria-label="Previous photos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" class="marquee-btn next" aria-label="Next photos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
     </section>
 
     <section id="places" class="section alt">

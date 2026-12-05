@@ -44,35 +44,63 @@ window.WEDDING = {
   },
 
   // Our Story is hidden until you add a paragraph or a photo.
-  // photos: [{ src: "images/photos/us.jpg", alt: "Manish and Alivia in Mussoorie", caption: "Mussoorie, 2024" }]
+  // Each section is a paragraph followed by its photos.
+  // layout "circles" shows round photos side by side; "arches" shows tall arches in a row.
+  // A photo can have a caption: { src: "...", alt: "...", caption: "Mussoorie, 2024" }
+  // position moves the crop when a face is cut off: "65% 50%" shifts it right (left/right, then up/down).
   story: {
-    paragraphs: [
-      "Our story began at IIT Bombay in 2023, where Manish was pursuing his PhD in Climate Science and Alivia was doing a Master's in Interaction Design.",
-      "What started as two people crossing paths on campus soon blossomed into a beautiful journey of its own. From little dates and visits across cities, we slowly became each other's favourite adventure. Two worlds came together — the Garhwal hills and the Bengal rivers — and found a home in each other.",
-    ],
-    photos: [
-      { src: "images/photos/first-meet-2.jpg", alt: "Manish on a tree-lined campus road at IIT Bombay, taking a photo" },
-      { src: "images/photos/first-meet-3.jpg", alt: "Alivia beneath a large tree on a sunlit campus road, taking a photo" },
-      { src: "images/photos/convocation.jpg", alt: "Four photos from each other's convocations at IIT Bombay: two car selfies in convocation stoles, the two of them at IDC, and outside Convocation Hall" },
+    sections: [
+      {
+        text: "Our story began at IIT Bombay in 2023, where Manish was pursuing his PhD in Climate Science and Alivia was doing a Master's in Interaction Design.",
+        layout: "circles",
+        photos: [
+          { src: "images/photos/first-meet-2.jpg", alt: "Manish on a tree-lined campus road at IIT Bombay, taking a photo" },
+          { src: "images/photos/first-meet-3.jpg", alt: "Alivia beneath a large tree on a sunlit campus road, taking a photo" },
+        ],
+      },
+      {
+        text: "What started as two people crossing paths on campus soon blossomed into a beautiful journey of its own. From little dates and visits across cities, we slowly became each other's favourite adventure. Two worlds came together — the Garhwal hills and the Bengal rivers — and found a home in each other.",
+        layout: "arches",
+        photos: [
+          { src: "images/photos/convocation-1.jpg", alt: "Manish and Alivia in a car selfie on convocation day, Alivia in a blue stole" },
+          { src: "images/photos/convocation-2.jpg", alt: "Manish and Alivia in a car selfie on convocation day, Manish in a red stole", position: "77% 50%" },
+          { src: "images/photos/convocation-3.jpg", alt: "Manish and Alivia at IDC, Alivia holding her degree folder" },
+          { src: "images/photos/convocation-4.jpg", alt: "Manish and Alivia outside Convocation Hall at IIT Bombay", position: "8% 50%" },
+        ],
+      },
     ],
   },
 
   // Milestones ("Every little step led to this"). Hidden while captions are being written:
   // change showGallery to true to put the section back on the site.
-  showGallery: false,
+  showGallery: true,
 
   // The photo gallery is hidden until you add at least one photo (same format as above).
-  // Replace each "Caption coming soon" with your own caption. Use "" to show no caption.
+  // Captions come from the numbered file names in pics/. Edit them freely; use "" to show no caption.
+  // position moves the crop when a face is cut off: "65% 50%" shifts it right (left/right, then up/down).
   gallery: [
-    { src: "images/photos/before-proposal.jpg", alt: "Manish and Alivia smiling together outdoors", caption: "Caption coming soon" },
-    { src: "images/photos/after-proposal.jpg", alt: "Alivia showing her ring beside Manish on a boat at night", caption: "Caption coming soon" },
-    { src: "images/photos/dehradun.jpg", alt: "Manish and Alivia with green hills behind them", caption: "Caption coming soon" },
-    { src: "images/photos/concert.jpg", alt: "Manish and Alivia at an outdoor concert ground", caption: "Caption coming soon" },
-    { src: "images/photos/bike.jpg", alt: "Alivia beside a motorcycle near a lake", caption: "Caption coming soon" },
-    { src: "images/photos/himalayan.jpg", alt: "Manish and Alivia walking a hill path in red", caption: "Caption coming soon" },
-    { src: "images/photos/together.jpg", alt: "Manish lifting Alivia in a blue sari among trees", caption: "Caption coming soon" },
-    { src: "images/photos/lake.jpg", alt: "Manish and Alivia beside a lake under cloudy skies", caption: "Caption coming soon" },
-    { src: "images/photos/colours.jpg", alt: "Manish and Alivia in sunglasses among colourful painted panels", caption: "Caption coming soon" },
+    { src: "images/photos/milestone-01.jpg", alt: "Manish and Alivia smiling in a selfie at night", caption: "First date in Bombay" },
+    { src: "images/photos/milestone-02.jpg", alt: "Manish and Alivia sitting together in a cafe", caption: "in campus cafe", position: "47% 50%" },
+    { src: "images/photos/milestone-03.jpg", alt: "Alivia and Manish at a prom photo booth", caption: "Prom night" },
+    { src: "images/photos/milestone-04.jpg", alt: "Alivia and Manish smiling in a selfie in Manish's lab", caption: "in Manish's lab", position: "79% 50%" },
+    { src: "images/photos/milestone-05.jpg", alt: "Alivia standing on a sunlit campus path in front of her department", caption: "in front of Alivia's dept" },
+    { src: "images/photos/milestone-06.jpg", alt: "Manish kissing Alivia on the forehead above the Mumbai skyline at night", caption: "in Mumbai 2023" },
+    { src: "images/photos/milestone-07.jpg", alt: "Alivia and Manish in a selfie in front of apartment towers", caption: "Bangalore 2024", position: "66% 50%" },
+    { src: "images/photos/milestone-08.jpg", alt: "Alivia and Manish in a selfie on a lawn, both in yellow and orange", caption: "Manish's first time in Kolkata", position: "56% 50%" },
+    { src: "images/photos/milestone-09.jpg", alt: "Manish and Alivia in a selfie with green hills behind them", caption: "Alivia's first Dehradun visit" },
+    { src: "images/photos/milestone-11.jpg", alt: "Manish and Alivia on Alivia's 27th birthday", caption: "Alivia's 27th birthday" },
+    { src: "images/photos/milestone-10.jpg", alt: "Manish and Alivia in sunglasses at an outdoor concert ground", caption: "Linkin Park concert" },
+    { src: "images/photos/milestone-12.jpg", alt: "Manish and Alivia smiling together outdoors", caption: "Before proposing to her" },
+    { src: "images/photos/milestone-13.jpg", alt: "Alivia showing her ring beside Manish by the water at night", caption: "After proposing to her", position: "66% 50%" },
+    { src: "images/photos/milestone-14.jpg", alt: "Manish and Alivia in Mussoorie", caption: "Mussoorie 2026" },
+    { src: "images/photos/milestone-15.jpg", alt: "Manish and Alivia in Maldevta", caption: "Maldevta" },
+    { src: "images/photos/milestone-16.jpg", alt: "Alivia and Manish seated on a carved sofa beneath a floral arch at their engagement, smiling at each other", caption: "Engagement", position: "57% 50%" },
+    { src: "images/photos/milestone-17.jpg", alt: "Manish taking a selfie by a lake while Alivia raises her hand into the frame", caption: "Goofiness in second nature" },
+    { src: "images/photos/milestone-18.jpg", alt: "Manish and Alivia on a hike in Munnar", caption: "Munnar hike" },
+    { src: "images/photos/milestone-19.jpg", alt: "Manish in yellow and Alivia in a navy sari at her aiburobhaat", caption: "Aiburobhaat" },
+    { src: "images/photos/milestone-20.jpg", alt: "Manish and Alivia in a selfie in front of a white temple", caption: "durga puja 2" },
+    { src: "images/photos/milestone-21.jpg", alt: "Manish and Alivia in festive Bengali dress beside a pool", caption: "durga puja 3" },
+    { src: "images/photos/milestone-22.jpg", alt: "Manish and Alivia at their pre-wedding shoot", caption: "PW" },
   ],
 
   venues: {
@@ -130,8 +158,7 @@ window.WEDDING = {
   places: [
     { city: "Kolkata", items: [
       { name: "Victoria Memorial", note: "The city's marble landmark, with a museum and gardens." },
-      { name: "Howrah Bridge", note: "The great steel bridge over the Hooghly, and a symbol of the city." },
-      { name: "Princep Ghat", note: "A riverside promenade on the Hooghly, lovely around sunset." },
+      { name: "Prinsep Ghat, Kolkata", label: "Prinsep Ghat & Howrah Bridge", note: "A riverside promenade on the Hooghly, lovely around sunset. Howrah Bridge, the great steel symbol of the city, is a short drive or boat ride upriver." },
       { name: "Dakshineswar Kali Temple", note: "A revered riverside temple on the Hooghly." },
       { name: "Indian Museum, Kolkata", label: "Indian Museum", note: "India's oldest museum, in the heart of the city." },
       { name: "Park Street, Kolkata", label: "Park Street", note: "Classic restaurants, bakeries and old Kolkata charm." },
