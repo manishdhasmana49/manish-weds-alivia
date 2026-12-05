@@ -339,6 +339,11 @@
       var g = Number(val("guests"));
       ok = setErr("fGuests-err", "fGuests", Number.isInteger(g) && g >= 1 && g <= W.rsvp.maxGuests ? "" : "Please enter between 1 and " + W.rsvp.maxGuests + " guests.") && ok;
       ok = setErr("events-err", null, form.querySelector('[name="events"]:checked') ? "" : "Please choose at least one event.") && ok;
+      // Kolkata stay is always asked; Dehradun only when the guest is coming to the reception there.
+      var rec = W.events.filter(function (e) { return e.id === "reception"; })[0];
+      var toReception = !!rec && Array.prototype.some.call(form.querySelectorAll('[name="events"]:checked'), function (c) { return c.value === rec.title; });
+      ok = setErr("accKolkata-err", null, val("accKolkata") ? "" : "Please tell us if you need accommodation in Kolkata.") && ok;
+      ok = setErr("accDehradun-err", null, !toReception || val("accDehradun") ? "" : "You're coming to the reception, so please tell us if you need accommodation in Dehradun.") && ok;
       ["Kolkata", "Dehradun"].forEach(function (c) {
         ok = setErr("fAcc" + c + "Note-err", "fAcc" + c + "Note", val("acc" + c) === "other" && !val("acc" + c + "Note").trim() ? "Please tell us what you need." : "") && ok;
       });
@@ -362,7 +367,10 @@
     form.addEventListener("change", function (ev) {
       if (ev.target.name === "side") renderRsvpEvents();
       if (ev.target.name === "attending") $("yesFields").hidden = ev.target.value !== "yes";
-      if (ev.target.name === "accKolkata" || ev.target.name === "accDehradun") $(ev.target.name + "NoteField").hidden = ev.target.value !== "other";
+      if (ev.target.name === "accKolkata" || ev.target.name === "accDehradun") {
+        $(ev.target.name + "NoteField").hidden = ev.target.value !== "other";
+        $(ev.target.name + "-err").textContent = ""; // answered, so the "please tell us" message can go
+      }
     });
     $("rsvpEdit").addEventListener("click", function () { $("rsvpDone").hidden = true; form.hidden = false; $("fName").focus(); });
 
@@ -372,7 +380,7 @@
       status.textContent = ""; status.className = "status";
       if (!validate()) {
         var bad = form.querySelector('[aria-invalid="true"]');
-        status.textContent = "Please check the highlighted details."; status.classList.add("bad");
+        status.textContent = "Please fill in the required details."; status.classList.add("bad");
         if (bad) bad.focus();
         return;
       }
