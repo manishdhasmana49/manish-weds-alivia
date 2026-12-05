@@ -50,6 +50,8 @@ function doPost(e) {
     if (body.action === 'quota') return json_(quota_(body));
     if (body.action === 'upload') return json_(upload_(body));
     if (body.action === 'admin_rsvps') return json_(adminRsvps_(body));
+    if (body.action === 'admin_save') return json_(adminSave_(body));
+    if (body.action === 'admin_delete') return json_(adminDelete_(body));
     return json_(fail_('bad_action', 'Unknown request.'));
   } catch (err) {
     console.error(err);
@@ -94,7 +96,8 @@ function saveRsvp_(b) {
   return fail_('busy', 'Please try again in a moment.', true);
 }
 
-function adminRsvps_(b) {
+/** Returns an error response when the password is wrong, or null when it is right. */
+function checkAdmin_(b) {
   var cache = CacheService.getScriptCache();
   var failures = parseInt(cache.get('admin_failures'), 10) || 0;
   if (failures >= MAX_LOGIN_FAILURES) return fail_('locked', 'Too many attempts. Please try again in 15 minutes.');
@@ -104,7 +107,32 @@ function adminRsvps_(b) {
     return fail_('bad_password', 'That password is not correct.');
   }
   cache.remove('admin_failures');
-  return { ok: true, rows: readRsvps_().rows };
+  return null;
+}
+
+function adminRsvps_(b) {
+  return checkAdmin_(b) || { ok: true, rows: readRsvps_().rows };
+}
+
+/** Adds an RSVP from the private page. Same rules as a guest's RSVP; an existing phone number is replaced. */
+function adminSave_(b) {
+  return checkAdmin_(b) || withLock_(function () { return saveRsvp_(b); });
+}
+
+function adminDelete_(b) {
+  var denied = checkAdmin_(b);
+  if (denied) return denied;
+  var phone = normalisePhone_(b.phone);
+  if (!phone) return fail_('invalid', 'That phone number is not valid.');
+  return withLock_(function () {
+    for (var attempt = 0; attempt < 2; attempt++) {
+      var data = readRsvps_();
+      var kept = data.rows.filter(function (r) { return r.phone !== phone; });
+      if (kept.length === data.rows.length) return fail_('not_found', 'That RSVP was already removed.');
+      if (writeRsvps_(kept, data.sha)) return { ok: true };
+    }
+    return fail_('busy', 'Please try again in a moment.', true);
+  });
 }
 
 /* ---------- Private GitHub storage ---------- */

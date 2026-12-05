@@ -26,9 +26,47 @@
       <button class="btn primary wide" id="loginBtn" type="submit">View RSVPs</button>
     </form>
     <section id="adminData" hidden>
+      <div class="admin-tools">
+        <button class="btn small primary" id="addBtn" type="button">Add RSVP</button>
+        <span class="admin-tools-end">
+          <button class="btn small" id="csvBtn" type="button">Download CSV</button>
+          <button class="btn small" id="refreshBtn" type="button">Refresh</button>
+          <button class="btn small" id="lockBtn" type="button">Lock</button>
+        </span>
+      </div>
+      <p class="status" id="dataStatus" role="status"></p>
+
+      <form id="addForm" class="form admin-add" novalidate hidden>
+        <h2>Add an RSVP</h2>
+        <p class="hint">If someone has already replied with this mobile number, their RSVP is replaced.</p>
+        <div class="two">
+          <div class="field"><label for="aName">Full name</label><input id="aName" name="name" maxlength="100" required></div>
+          <div class="field"><label for="aPhone">Mobile number</label><input id="aPhone" name="phone" type="tel" inputmode="numeric" placeholder="10-digit number" required></div>
+        </div>
+        <fieldset class="field"><legend>Side</legend><div class="choices"><label><input type="radio" name="side" value="groom"><span>Groom's side</span></label><label><input type="radio" name="side" value="bride"><span>Bride's side</span></label></div></fieldset>
+        <fieldset class="field"><legend>Attending?</legend><div class="choices"><label><input type="radio" name="attending" value="yes"><span>Yes</span></label><label><input type="radio" name="attending" value="no"><span>No</span></label></div></fieldset>
+        <div id="aYes" class="form" hidden>
+          <div class="field"><label for="aGuests">Number of guests, including them</label><input id="aGuests" name="guests" type="number" inputmode="numeric" min="1" value="1"></div>
+          <fieldset class="field"><legend>Events</legend><div class="checks" id="aEvents"></div></fieldset>
+          <fieldset class="field"><legend>Stay in Kolkata</legend><div class="choices"><label><input type="radio" name="accKolkata" value="yes"><span>Yes</span></label><label><input type="radio" name="accKolkata" value="no"><span>No</span></label><label><input type="radio" name="accKolkata" value="other"><span>Other</span></label></div><div class="field acc-note" id="aAccKolkataNoteField" hidden><label for="aAccKolkataNote">Note</label><input id="aAccKolkataNote" name="accKolkataNote" maxlength="200"></div></fieldset>
+          <fieldset class="field"><legend>Stay in Dehradun</legend><div class="choices"><label><input type="radio" name="accDehradun" value="yes"><span>Yes</span></label><label><input type="radio" name="accDehradun" value="no"><span>No</span></label><label><input type="radio" name="accDehradun" value="other"><span>Other</span></label></div><div class="field acc-note" id="aAccDehradunNoteField" hidden><label for="aAccDehradunNote">Note</label><input id="aAccDehradunNote" name="accDehradunNote" maxlength="200"></div></fieldset>
+          <fieldset class="field"><legend>Food</legend><div class="choices" id="aFood"></div></fieldset>
+        </div>
+        <div class="field"><label for="aMessage">Message (optional)</label><textarea id="aMessage" name="message" rows="2" maxlength="1000"></textarea></div>
+        <p class="status bad" id="addStatus" role="alert"></p>
+        <div class="admin-add-actions"><button class="btn small" id="addCancel" type="button">Cancel</button><button class="btn small primary" id="addSave" type="submit">Save RSVP</button></div>
+      </form>
+
       <div class="admin-stats" id="adminStats"></div>
-      <div class="admin-tools"><button class="btn small" id="refreshBtn" type="button">Refresh</button><button class="btn small" id="lockBtn" type="button">Lock</button></div>
-      <p class="status bad" id="dataStatus" role="alert"></p>
+
+      <div class="admin-filters">
+        <div class="field admin-search"><label for="fSearch">Search</label><input id="fSearch" type="search" placeholder="Name or phone number" autocomplete="off"></div>
+        <div class="admin-selects" id="filterSelects"></div>
+        <div class="admin-filter-foot"><p id="filterCount"></p><button class="btn small" id="clearFilters" type="button" hidden>Clear filters</button></div>
+      </div>
+
+      <div class="admin-charts" id="adminCharts"></div>
+
       <ol class="admin-list" id="adminList"></ol>
     </section>
   </main>
