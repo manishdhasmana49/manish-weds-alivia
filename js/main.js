@@ -251,11 +251,14 @@
     var t = W.travel, cards = [];
     var hotels = (t.hotels || []).filter(function (h) { return isSet(h.name) && (side === "all" || !h.sides || h.sides.indexOf(side) >= 0); });
     hotels.forEach(function (h) {
-      cards.push(el("article", { class: "card" }, el("h3", { text: h.name }),
+      cards.push(el("article", { class: "card hotel" },
+        isSet(h.embedUrl) && el("div", { class: "hotel-map" },
+          el("iframe", { src: h.embedUrl, title: "Map of " + h.name, loading: "lazy", tabindex: "-1", referrerpolicy: "no-referrer-when-downgrade" })),
+        el("div", {}, el("h3", { text: h.name }),
         isSet(h.city) && el("p", { text: h.city }), isSet(h.address) && el("p", { text: h.address }), isSet(h.note) && el("p", { text: h.note }),
         el("div", { class: "actions" },
           isSet(h.phone) && el("a", { class: "btn small", href: "tel:+" + h.phone.replace(/\D/g, "") }, "Call hotel"),
-          isSet(h.mapUrl) && el("a", { class: "btn small", href: h.mapUrl, target: "_blank", rel: "noopener" }, icon("i-pin"), "Map"))));
+          isSet(h.mapUrl) && el("a", { class: "btn small", href: h.mapUrl, target: "_blank", rel: "noopener" }, icon("i-pin"), "Open in Google Maps")))));
     });
     if (!hotels.length) {
       cards.push(el("p", { class: "card stay-soon soon", text: "Hotel details will be shared soon. Tell us in your RSVP if you need accommodation." }));
@@ -263,6 +266,11 @@
     var list = $("travelList");
     list.classList.toggle("pair", cards.length > 1);
     list.replaceChildren.apply(list, cards);
+  }
+
+  // "919876543210" reads as "+91 98765 43210"
+  function showPhone(phone) {
+    return "+" + phone.replace(/\D/g, "").replace(/^91(\d{5})(\d{5})$/, "91 $1 $2");
   }
 
   function renderContacts() {
@@ -275,7 +283,7 @@
         people.length ? people.map(function (c) {
           return el("div", { class: "contact" },
             el("p", {}, el("strong", { text: c.name }), isSet(c.role) ? " · " + c.role : ""),
-            el("a", { class: "btn", href: "https://wa.me/" + c.phone.replace(/\D/g, ""), target: "_blank", rel: "noopener" }, icon("i-wa"), "Chat on WhatsApp"));
+            el("a", { class: "tel", href: "tel:+" + c.phone.replace(/\D/g, "") }, showPhone(c.phone)));
         }) : el("p", { class: "soon", text: "Contact details coming soon." }));
     }));
   }

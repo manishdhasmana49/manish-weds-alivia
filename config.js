@@ -80,27 +80,27 @@ window.WEDDING = {
   // position moves the crop when a face is cut off: "65% 50%" shifts it right (left/right, then up/down).
   gallery: [
     { src: "images/photos/milestone-01.jpg", alt: "Manish and Alivia smiling in a selfie at night", caption: "First date in Bombay" },
-    { src: "images/photos/milestone-02.jpg", alt: "Manish and Alivia sitting together in a cafe", caption: "in campus cafe", position: "47% 50%" },
+    { src: "images/photos/milestone-02.jpg", alt: "Manish and Alivia sitting together in a cafe", caption: "In campus cafe", position: "47% 50%" },
     { src: "images/photos/milestone-03.jpg", alt: "Alivia and Manish at a prom photo booth", caption: "Prom night" },
-    { src: "images/photos/milestone-04.jpg", alt: "Alivia and Manish smiling in a selfie in Manish's lab", caption: "in Manish's lab", position: "79% 50%" },
-    { src: "images/photos/milestone-05.jpg", alt: "Alivia standing on a sunlit campus path in front of her department", caption: "in front of Alivia's dept" },
-    { src: "images/photos/milestone-06.jpg", alt: "Manish kissing Alivia on the forehead above the Mumbai skyline at night", caption: "in Mumbai 2023" },
+    { src: "images/photos/milestone-04.jpg", alt: "Alivia and Manish smiling in a selfie in Manish's lab", caption: "in Manish's dept", position: "79% 50%" },
+    { src: "images/photos/milestone-05.jpg", alt: "Alivia standing on a sunlit campus path in front of her department", caption: "Alivia's dept" },
+    { src: "images/photos/milestone-06.jpg", alt: "Manish kissing Alivia on the forehead above the Mumbai skyline at night", caption: "Mumbai 2023" },
     { src: "images/photos/milestone-07.jpg", alt: "Alivia and Manish in a selfie in front of apartment towers", caption: "Bangalore 2024", position: "66% 50%" },
-    { src: "images/photos/milestone-08.jpg", alt: "Alivia and Manish in a selfie on a lawn, both in yellow and orange", caption: "Manish's first time in Kolkata", position: "56% 50%" },
+    { src: "images/photos/milestone-08.jpg", alt: "Alivia and Manish in a selfie on a lawn, both in yellow and orange", caption: "Manish's first Kolkata visit", position: "56% 50%" },
     { src: "images/photos/milestone-09.jpg", alt: "Manish and Alivia in a selfie with green hills behind them", caption: "Alivia's first Dehradun visit" },
+    { src: "images/photos/milestone-10.jpg", alt: "Manish and Alivia in sunglasses at an outdoor concert ground", caption: "Linkin Park concert 2025" },
     { src: "images/photos/milestone-11.jpg", alt: "Manish and Alivia on Alivia's 27th birthday", caption: "Alivia's 27th birthday" },
-    { src: "images/photos/milestone-10.jpg", alt: "Manish and Alivia in sunglasses at an outdoor concert ground", caption: "Linkin Park concert" },
     { src: "images/photos/milestone-12.jpg", alt: "Manish and Alivia smiling together outdoors", caption: "Before proposing to her" },
     { src: "images/photos/milestone-13.jpg", alt: "Alivia showing her ring beside Manish by the water at night", caption: "After proposing to her", position: "66% 50%" },
     { src: "images/photos/milestone-14.jpg", alt: "Manish and Alivia in Mussoorie", caption: "Mussoorie 2026" },
-    { src: "images/photos/milestone-15.jpg", alt: "Manish and Alivia in Maldevta", caption: "Maldevta" },
-    { src: "images/photos/milestone-16.jpg", alt: "Alivia and Manish seated on a carved sofa beneath a floral arch at their engagement, smiling at each other", caption: "Engagement", position: "57% 50%" },
+    { src: "images/photos/milestone-15.jpg", alt: "Manish and Alivia in Maldevta", caption: "in Garhwali attire, Maldevta" },
+    { src: "images/photos/milestone-16.jpg", alt: "Alivia and Manish seated on a sofa before a floral backdrop at their engagement", caption: "Our engagement", position: "48% 50%" },
     { src: "images/photos/milestone-17.jpg", alt: "Manish taking a selfie by a lake while Alivia raises her hand into the frame", caption: "Goofiness in second nature" },
     { src: "images/photos/milestone-18.jpg", alt: "Manish and Alivia on a hike in Munnar", caption: "Munnar hike" },
     { src: "images/photos/milestone-19.jpg", alt: "Manish in yellow and Alivia in a navy sari at her aiburobhaat", caption: "Aiburobhaat" },
-    { src: "images/photos/milestone-20.jpg", alt: "Manish and Alivia in a selfie in front of a white temple", caption: "durga puja 2" },
-    { src: "images/photos/milestone-21.jpg", alt: "Manish and Alivia in festive Bengali dress beside a pool", caption: "durga puja 3" },
-    { src: "images/photos/milestone-22.jpg", alt: "Manish and Alivia at their pre-wedding shoot", caption: "PW" },
+    { src: "images/photos/milestone-20.jpg", alt: "Manish and Alivia in a selfie in front of a white temple", caption: "Manish's first durga puja" },
+    { src: "images/photos/milestone-21.jpg", alt: "Manish and Alivia in festive Bengali dress beside a pool", caption: "Durga puja at home" },
+    { src: "images/photos/milestone-22.jpg", alt: "Manish and Alivia at their pre-wedding shoot", caption: "Latest date" },
   ],
 
   venues: {
@@ -140,8 +140,8 @@ window.WEDDING = {
       swatches: ["#0F6B4F", "#1F3F8A", "#9B1B30", "#5B2A86"], sides: ["groom", "bride"] },
     { id: "haldi", date: "2027-01-23", title: "Gaye Holud (Haldi)", time: "09:00", onwards: true, durationHours: 3, venue: "utalika", place: "Royal Pavilion Hall",
       dressCode: "Anything yellow, orange or pink", swatches: ["#F2C230", "#E8833A", "#E58FA6"], sides: ["groom", "bride"] },
-    { id: "lunch", date: "2027-01-23", title: "Lunch", time: "12:00", onwards: true, durationHours: 2, venue: "utalika", dressCode: "", sides: ["groom", "bride"], rsvp: false },
-    { id: "baraat", date: "2027-01-23", title: "Baraat arrives", time: "16:30", onwards: true, durationHours: 2, venue: "utalika", dressCode: "", sides: ["groom", "bride"], rsvp: false },
+    { id: "lunch", show: false, date: "2027-01-23", title: "Lunch", time: "12:00", onwards: true, durationHours: 2, venue: "utalika", dressCode: "", sides: ["groom", "bride"], rsvp: false },
+    { id: "baraat", show: false, date: "2027-01-23", title: "Baraat arrives", time: "16:30", onwards: true, durationHours: 2, venue: "utalika", dressCode: "", sides: ["groom", "bride"], rsvp: false },
     { id: "wedding", date: "2027-01-23", title: "Wedding", time: "18:30", durationHours: 4, venue: "utalika", place: "Celebration Terrace, 3rd floor",
       note: "Dinner and the post-wedding reception follow in the Royal Pavilion Hall.",
       dressCode: "Come in your best Indian attire", sides: ["groom", "bride"] },
@@ -150,8 +150,13 @@ window.WEDDING = {
 
   // Shown under the events as "Where to stay".
   travel: {
-    // { name: "", city: "", sides: ["groom"], address: "", phone: "", mapUrl: "", note: "" }
-    hotels: [],
+    // { name: "", city: "", sides: ["groom"], address: "", phone: "", mapUrl: "", embedUrl: "", note: "" }
+    // embedUrl shows a small map beside the name. Leave sides out to show the hotel to everyone.
+    hotels: [
+      { name: "Hotel Sawood International", city: "Kolkata",
+        mapUrl: "https://maps.app.goo.gl/Gix7jjHdmZEs8koq5",
+        embedUrl: "https://www.google.com/maps?q=Hotel+Sawood+International,+Kolkata&z=15&output=embed" },
+    ],
   },
 
   // Each place gets a Google Maps link built from its name.
@@ -190,10 +195,12 @@ window.WEDDING = {
   // Phone numbers: country code + number, digits only, e.g. "919876543210".
   contacts: {
     groom: [
-      { name: "TODO", role: "TODO", phone: "TODO" },
+      { name: "Mukesh Dhasmana", role: "Brother", phone: "916395349951" },
+      { name: "Sateshwar Prasad Dhasmana", role: "Father", phone: "918273061240" },
     ],
     bride: [
-      { name: "TODO", role: "TODO", phone: "TODO" },
+      { name: "Debiprasad Bhakta", role: "Brother", phone: "919091521599" },
+      { name: "Amitabha Chaudhuri", role: "Father", phone: "919434102617" },
     ],
   },
 

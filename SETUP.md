@@ -94,9 +94,7 @@ The URL stays the same, so `config.js` doesn't change. Avoid **New deployment** 
 
 Add these in `config.js`, then push. Until then, guests see "to be announced" or the item stays hidden.
 
-- [ ] WhatsApp contacts for the groom's and bride's sides
 - [ ] Dress codes for the wedding and reception
-- [ ] Hotel details
 - [ ] Train or flight details and the return plan
 - [ ] RSVP closing date
 - [ ] Wedding hashtag
